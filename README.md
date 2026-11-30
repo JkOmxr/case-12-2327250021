@@ -263,13 +263,13 @@ Nama, kartu identitas, dan bukti transfer pada data demo adalah **data dummy** (
 
 ## Pengujian
 
-Aplikasi dilengkapi 16 *feature test* (128 assertion) yang menguji alur utama: pendaftaran, login, verifikasi akun, pembelian, batas kuota, pembayaran diterima/ditolak, e-tiket, otorisasi, CRUD pengumuman, dan semua halaman dengan data demo.
+Aplikasi dilengkapi 18 test (137 assertion): 16 *feature test* yang menguji alur utama (pendaftaran, login, verifikasi akun, pembelian, batas kuota, pembayaran diterima/ditolak, e-tiket, otorisasi, CRUD pengumuman, dan semua halaman dengan data demo) serta 2 *unit test* untuk helper `rupiah()` dan konversi link YouTube.
 
 ```bash
 php artisan test
 ```
 
-Test memakai SQLite in-memory sehingga tidak mengubah database MySQL. Test juga sudah dijalankan terhadap MariaDB dengan hasil sama (16 passed).
+Test memakai SQLite in-memory sehingga tidak mengubah database MySQL. Test juga sudah dijalankan terhadap MariaDB dengan hasil yang sama.
 
 ## Struktur Folder Penting
 
@@ -291,6 +291,7 @@ resources/views/                    # Blade: layouts, beranda, auth, pembeli, ad
 public/css/app.css, public/js/app.js
 public/vendor/                      # library front-end lokal
 tests/Feature/AlurPenjualanTiketTest.php
+tests/Unit/HelperTest.php
 ```
 
 ## Penggunaan AI
