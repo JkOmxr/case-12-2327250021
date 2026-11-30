@@ -124,7 +124,7 @@ class DatabaseSeeder extends Seeder
             'no_hp' => '0812'.random_int(10000000, 99999999),
             'password' => Hash::make('password'),
             'role' => 'pembeli',
-            'foto_identitas' => $this->salinGambar($identitas, 'identitas'),
+            'foto_identitas' => $this->salinGambar($identitas, 'identitas', 'local'),
             'status_akun' => $status,
             'catatan_verifikasi' => $catatan,
             'diverifikasi_pada' => $status === 'menunggu' ? null : now()->subDays(14),
@@ -157,7 +157,7 @@ class DatabaseSeeder extends Seeder
             'bank_pengirim' => $bank,
             'jumlah_bayar' => $status === 'ditolak' ? $pembelian->total_harga - 50000 : $pembelian->total_harga,
             'tanggal_transfer' => $waktu->toDateString(),
-            'bukti_pembayaran' => $this->salinGambar($bukti, 'bukti-pembayaran'),
+            'bukti_pembayaran' => $this->salinGambar($bukti, 'bukti-pembayaran', 'local'),
             'status' => $status,
             'catatan_admin' => $catatan,
             'diverifikasi_pada' => $status === 'menunggu' ? null : $waktu->copy()->addHours(3),
@@ -166,13 +166,15 @@ class DatabaseSeeder extends Seeder
     }
 
     /**
-     * Salin gambar contoh dari database/seeders/assets ke storage/app/public/{folder}
+     * Salin gambar contoh dari database/seeders/assets ke disk penyimpanan
      * lalu kembalikan path relatifnya untuk disimpan di database.
+     * - disk "public": poster & gambar pengumuman (boleh diakses siapa saja)
+     * - disk "local" : kartu identitas & bukti transfer (privat)
      */
-    private function salinGambar(string $file, string $folder): string
+    private function salinGambar(string $file, string $folder, string $disk = 'public'): string
     {
         $tujuan = $folder.'/'.$file;
-        Storage::disk('public')->put($tujuan, File::get(database_path('seeders/assets/'.$file)));
+        Storage::disk($disk)->put($tujuan, File::get(database_path('seeders/assets/'.$file)));
 
         return $tujuan;
     }

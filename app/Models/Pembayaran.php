@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Pembayaran extends Model
 {
@@ -59,10 +58,5 @@ class Pembayaran extends Model
     public function statusWarna(): string
     {
         return self::STATUS[$this->status]['warna'] ?? 'secondary';
-    }
-
-    public function buktiUrl(): string
-    {
-        return Storage::url($this->bukti_pembayaran);
     }
 }

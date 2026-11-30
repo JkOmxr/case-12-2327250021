@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Support\Facades\Storage;
 
 class User extends Authenticatable
 {
@@ -83,10 +82,5 @@ class User extends Authenticatable
     public function statusAkunWarna(): string
     {
         return self::STATUS_AKUN[$this->status_akun]['warna'] ?? 'secondary';
-    }
-
-    public function fotoIdentitasUrl(): ?string
-    {
-        return $this->foto_identitas ? Storage::url($this->foto_identitas) : null;
     }
 }

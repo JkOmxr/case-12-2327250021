@@ -6,7 +6,6 @@ use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
-use Illuminate\Support\Facades\Storage;
 
 class Konser extends Model
 {
@@ -83,7 +82,7 @@ class Konser extends Model
 
     public function posterUrl(): string
     {
-        return $this->poster ? Storage::url($this->poster) : asset('images/poster-default.jpg');
+        return $this->poster ? asset('storage/'.$this->poster) : asset('images/poster-default.jpg');
     }
 
     /**

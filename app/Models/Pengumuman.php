@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
-use Illuminate\Support\Facades\Storage;
 
 class Pengumuman extends Model
 {
@@ -28,6 +27,6 @@ class Pengumuman extends Model
 
     public function gambarUrl(): ?string
     {
-        return $this->gambar ? Storage::url($this->gambar) : null;
+        return $this->gambar ? asset('storage/'.$this->gambar) : null;
     }
 }
