@@ -300,7 +300,7 @@ tests/Unit/HelperTest.php
 |---|---|---|
 | Claude (Anthropic), model Claude Opus 5.5 | Menganalisis soal dan arahan asesor, merancang database dan alur status, membuat migration, model, controller, middleware, policy, view Blade, CSS/JS, seeder beserta gambar & video dummy, penanganan error/alert, halaman status sistem, feature test, dan README ini | *(tempel link share percakapan Claude di sini)* |
 
-Setiap commit yang dibuat dengan bantuan AI diberi keterangan `Co-Authored-By: Claude` pada pesan commit.
+Rincian bagian yang dikerjakan dengan bantuan AI dapat dilihat pada link percakapan di tabel di atas.
 
 ## Screenshot
 
