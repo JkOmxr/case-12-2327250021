@@ -2,44 +2,43 @@
 
 namespace Database\Factories;
 
-use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Str;
 
 /**
- * @extends Factory<User>
+ * @extends \Illuminate\Database\Eloquent\Factories\Factory<\App\Models\User>
  */
 class UserFactory extends Factory
 {
-    /**
-     * The current password being used by the factory.
-     */
     protected static ?string $password;
 
-    /**
-     * Define the model's default state.
-     *
-     * @return array<string, mixed>
-     */
     public function definition(): array
     {
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
-            'email_verified_at' => now(),
+            'no_hp' => '08'.fake()->numerify('##########'),
             'password' => static::$password ??= Hash::make('password'),
+            'role' => 'pembeli',
+            'status_akun' => 'diterima',
+            'diverifikasi_pada' => now(),
             'remember_token' => Str::random(10),
         ];
     }
 
-    /**
-     * Indicate that the model's email address should be unverified.
-     */
-    public function unverified(): static
+    public function admin(): static
     {
-        return $this->state(fn (array $attributes) => [
-            'email_verified_at' => null,
-        ]);
+        return $this->state(fn () => ['role' => 'admin', 'status_akun' => 'diterima']);
+    }
+
+    public function menunggu(): static
+    {
+        return $this->state(fn () => ['status_akun' => 'menunggu', 'diverifikasi_pada' => null]);
+    }
+
+    public function ditolak(): static
+    {
+        return $this->state(fn () => ['status_akun' => 'ditolak', 'catatan_verifikasi' => 'Foto identitas tidak jelas.']);
     }
 }
