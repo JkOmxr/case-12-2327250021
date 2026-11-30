@@ -40,11 +40,12 @@
         <div class="panel h-100">
             <h2 class="panel-judul">Pembelian terbaru</h2>
             @forelse ($pembelianTerbaru as $p)
-                <a href="{{ route('admin.pembelian.show', $p) }}" class="d-flex justify-content-between align-items-center gap-2 py-2 border-top text-decoration-none text-body">
-                    <div class="min-w-0">
-                        <div class="fw-semibold small">{{ $p->user->name }}</div>
-                        <div class="small text-abu text-truncate">{{ $p->konser->nama_konser }}, {{ $p->jumlah_tiket }} tiket</div>
+                <a href="{{ route('admin.pembelian.show', $p) }}" class="d-block py-2 border-top text-decoration-none text-body">
+                    <div class="d-flex justify-content-between gap-2">
+                        <span class="fw-semibold small">{{ $p->user->name }}</span>
+                        <span class="small text-abu">{{ $p->created_at->translatedFormat('d M, H:i') }}</span>
                     </div>
+                    <div class="small text-abu mb-1">{{ $p->konser->nama_konser }}, {{ $p->jumlah_tiket }} tiket</div>
                     <x-status :warna="$p->statusWarna()" :label="$p->statusLabel()" />
                 </a>
             @empty

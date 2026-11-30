@@ -115,7 +115,7 @@ class PemantauSistem
     private function cekMemori(): array
     {
         return $this->hasil('Memori PHP', 'ok',
-            'Terpakai '.$this->ukuran(memory_get_peak_usage(true)).', batas '.ini_get('memory_limit'));
+            'Terpakai '.$this->ukuran(memory_get_peak_usage(true)).', batas '.(ini_get('memory_limit') === '-1' ? 'tanpa batas' : ini_get('memory_limit')));
     }
 
     private function cekBatasUpload(): array

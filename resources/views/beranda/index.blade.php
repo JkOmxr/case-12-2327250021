@@ -46,7 +46,7 @@
         <div class="row g-4">
             @forelse ($konsers as $konser)
                 <div class="col-xl-6">
-                    <x-tiket-konser :konser="$konser" />
+                    <x-tiket-konser :konser="$konser" class="h-100" />
                 </div>
             @empty
                 <div class="col-12"><x-kosong ikon="music-note-list" judul="Belum ada konser">Konser baru akan tampil di sini.</x-kosong></div>

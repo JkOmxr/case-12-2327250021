@@ -77,7 +77,7 @@ class DatabaseSeeder extends Seeder
 
         // 2) Pembayaran sedang diverifikasi (bukti pertama ditolak, lalu upload ulang)
         $verifikasi = $this->pembelian($rina, $konser[2], 1, 'verifikasi_pembayaran', now()->subDays(4));
-        $this->pembayaran($verifikasi, 'Rina Oktaviani', 'BRI', 'bukti-2.jpg', 'ditolak', now()->subDays(3),
+        $this->pembayaran($verifikasi, 'Rina Oktaviani', 'BRI', 'bukti-4.jpg', 'ditolak', now()->subDays(3),
             'Nominal transfer tidak sesuai total tagihan.');
         $this->pembayaran($verifikasi, 'Rina Oktaviani', 'BRI', 'bukti-2.jpg', 'menunggu', now()->subDays(2));
 
