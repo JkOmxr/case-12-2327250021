@@ -298,7 +298,7 @@ tests/Unit/HelperTest.php
 
 | Tools AI | Dipakai untuk | Link percakapan |
 |---|---|---|
-| Claude (Anthropic), model Claude Opus 5.5 | Menganalisis soal dan arahan asesor, merancang database dan alur status, membuat migration, model, controller, middleware, policy, view Blade, CSS/JS, seeder beserta gambar & video dummy, penanganan error/alert, halaman status sistem, feature test, dan README ini | *(tempel link share percakapan Claude di sini)* |
+| Claude (Anthropic), model Claude Opus 5.5 | Menganalisis soal dan arahan asesor, merancang database dan alur status, membuat migration, model, controller, middleware, policy, view Blade, CSS/JS, seeder beserta gambar & video dummy, penanganan error/alert, halaman status sistem, feature test, README ini, serta menyusun proposal Tugas 2 | [Link percakapan](https://claude.ai/share/e8706db8-c048-4df4-a1f4-130de885bddb) |
 
 Rincian bagian yang dikerjakan dengan bantuan AI dapat dilihat pada link percakapan di tabel di atas.
 
