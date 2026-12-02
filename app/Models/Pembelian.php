@@ -16,7 +16,7 @@ class Pembelian extends Model
     protected $table = 'pembelians';
 
     /** Maksimal tiket dalam satu transaksi */
-    public const MAKS_TIKET = 5;
+    public const MAKS_TIKET = 4;
 
     /** Label & warna badge untuk setiap status pembelian */
     public const STATUS = [

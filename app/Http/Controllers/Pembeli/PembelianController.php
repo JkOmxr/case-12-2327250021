@@ -48,6 +48,7 @@ class PembelianController extends Controller
             'setuju' => ['accepted'],
         ], [
             'setuju.accepted' => 'Centang persetujuan syarat pembelian terlebih dahulu.',
+            'jumlah_tiket.max' => 'Maksimal '.Pembelian::MAKS_TIKET.' tiket per transaksi.',
         ]);
 
         // DB::transaction + lockForUpdate: baris konser dikunci selama transaksi
