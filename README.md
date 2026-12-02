@@ -56,7 +56,7 @@ Sesuai arahan asesor, use case verifikasi mengikuti pola: **pengguna mengunggah 
 | Melakukan pendaftaran akun | Pembeli mengisi nama, email, nomor HP, password, dan **mengunggah foto kartu identitas** (KTP/kartu pelajar). Status awal akun: **Menunggu verifikasi**. |
 | Melihat status pendaftaran akun | Setelah mendaftar, pembeli langsung masuk dan diarahkan ke halaman **Status akun**. Akun yang belum diterima tetap bisa login dan melihat pengumuman, tetapi **belum bisa membeli tiket** (dicegah middleware `akun.diterima`). |
 | Memverifikasi pendaftaran akun | Admin melihat foto identitas, lalu menerima atau menolak. Menolak **wajib** disertai catatan; pembeli bisa memperbaiki data dan mengajukan ulang. |
-| Melakukan pembelian tiket konser | Pembeli memilih konser dan jumlah tiket (maks. 5 per transaksi, tidak boleh melebihi sisa kuota). Status: **Menunggu verifikasi pembelian**. |
+| Melakukan pembelian tiket konser | Pembeli memilih konser dan jumlah tiket (maks. 4 per transaksi, tidak boleh melebihi sisa kuota). Status: **Menunggu verifikasi pembelian**. |
 | Memverifikasi pembelian tiket | Admin memeriksa pembelian (status akun pembeli, sisa kuota, jumlah tiket lain yang dibeli orang yang sama). Diterima → **Menunggu pembayaran**. Ditolak → kuota otomatis kembali. |
 | Melakukan konfirmasi pembayaran | Case ini memang memiliki pembayaran, jadi tetap memakai **konfirmasi pembayaran**: pembeli mentransfer ke rekening penyelenggara lalu mengunggah **bukti transfer**. Status: **Pembayaran sedang diverifikasi**. |
 | Memverifikasi pembayaran | Admin mencocokkan bukti transfer dengan total tagihan (selisih nominal ditandai merah). Diterima → **Lunas, e-tiket terbit**. Ditolak → pembeli bisa unggah bukti ulang. |
